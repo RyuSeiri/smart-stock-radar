@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赚钱股票实时监控台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Smart Stock Radar</p>
+        <h1>赚钱股票实时监控台</h1>
+        <p class="hero-copy">盯住强势股，按规则筛机会。轻量、本地、可持续刷新。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshBtn" class="primary-btn" type="button">立即刷新</button>
+        <button id="notifyBtn" class="ghost-btn" type="button">开启通知</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <h2>监控设置</h2>
+        <form id="settingsForm" class="stack-form">
+          <label>
+            <span>Alpha Vantage API Key</span>
+            <input id="apiKeyInput" name="apiKey" type="password" placeholder="填入你的免费 API Key">
+          </label>
+          <label>
+            <span>刷新间隔（秒）</span>
+            <input id="refreshIntervalInput" name="refreshInterval" type="number" min="60" max="900" step="10">
+          </label>
+          <label>
+            <span>强势阈值（%）</span>
+            <input id="strongThresholdInput" name="strongThreshold" type="number" min="0.5" max="20" step="0.1">
+          </label>
+          <label>
+            <span>最低成交量</span>
+            <input id="minVolumeInput" name="minVolume" type="number" min="0" step="1000">
+          </label>
+          <button class="primary-btn" type="submit">保存设置</button>
+        </form>
+        <p class="hint">
+          免费版 API 频率有限，建议自选股不超过 5 只，刷新间隔不低于 60 秒。
+        </p>
+      </section>
+
+      <section class="panel watchlist-panel">
+        <div class="section-head">
+          <h2>自选监控池</h2>
+          <span id="marketStatus" class="status-pill">待启动</span>
+        </div>
+        <form id="watchForm" class="watch-form">
+          <input id="symbolInput" name="symbol" type="text" maxlength="12" placeholder="例如 AAPL / NVDA / TSLA">
+          <input id="noteInput" name="note" type="text" maxlength="24" placeholder="备注：AI、半导体、龙头">
+          <button class="primary-btn" type="submit">加入监控</button>
+        </form>
+        <div id="watchTags" class="watch-tags"></div>
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span>监控数量</span>
+            <strong id="watchCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>强势机会</span>
+            <strong id="strongCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>最后刷新</span>
+            <strong id="lastUpdated">未刷新</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel leaderboard-panel">
+        <div class="section-head">
+          <h2>机会排行榜</h2>
+          <span id="refreshState" class="subtle-text">等待刷新</span>
+        </div>
+        <div id="stockGrid" class="stock-grid"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="section-head">
+          <h2>策略说明</h2>
+          <span class="subtle-text">规则透明</span>
+        </div>
+        <ul class="rules-list">
+          <li>涨幅达到阈值且靠近当日高点，判定为强势。</li>
+          <li>价格站上开盘价、量能达标，会提高机会分数。</li>
+          <li>弱势票不会提醒，避免无效干扰。</li>
+          <li>仅做实时监控，不替代你的买卖决策。</li>
+        </ul>
+        <div id="activityLog" class="activity-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="stockCardTemplate">
+    <article class="stock-card">
+      <div class="card-top">
+        <div>
+          <h3 class="stock-symbol"></h3>
+          <p class="stock-note"></p>
+        </div>
+        <span class="signal-badge"></span>
+      </div>
+      <div class="price-row">
+        <strong class="stock-price"></strong>
+        <span class="stock-change"></span>
+      </div>
+      <div class="score-wrap">
+        <span>机会分</span>
+        <strong class="stock-score"></strong>
+      </div>
+      <dl class="detail-grid">
+        <div>
+          <dt>开盘</dt>
+          <dd class="stock-open"></dd>
+        </div>
+        <div>
+          <dt>高 / 低</dt>
+          <dd class="stock-range"></dd>
+        </div>
+        <div>
+          <dt>昨收</dt>
+          <dd class="stock-prev-close"></dd>
+        </div>
+        <div>
+          <dt>成交量</dt>
+          <dd class="stock-volume"></dd>
+        </div>
+      </dl>
+      <p class="stock-reason"></p>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
